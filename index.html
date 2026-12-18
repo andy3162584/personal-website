@@ -1,0 +1,1691 @@
+<!DOCTYPE html>
+<html lang="zh-tw">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>an.logs_</title>
+    <meta name="keywords" content="blog, 電子工程, IC設計, 個人網站, 知識庫, an.logs_">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+    <script>
+        window.MathJax = {
+            tex: {
+                inlineMath: [['$', '$'], ['\\(', '\\)']],
+                displayMath: [['$$', '$$'], ['\\[', '\\]']]
+            },
+            startup: {
+                typeset: false
+            }
+        };
+    </script>
+    <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+</head>
+<body>
+    <header class="navbar">
+        <div class="nav-container">
+            <div class="nav-left">
+                <button type="button" class="sidebar-toggle" id="sidebarToggle" aria-label="切換側邊欄" title="切換側邊欄">
+                    <i class="fa-solid fa-bars"></i>
+                </button>
+                <button type="button" class="brand" data-view="home">an.logs_</button>
+            </div>
+
+            <div class="nav-right">
+                <button type="button" class="add-note-btn" id="openAddNoteBtn" title="產生 notes-list.js 項目">
+                    <i class="fa-solid fa-plus"></i>
+                    <span>新增</span>
+                </button>
+                <span class="divider">|</span>
+                <nav class="nav-links" aria-label="主導覽">
+                    <button type="button" data-view="home" class="active">首頁</button>
+                    <button type="button" data-view="about">關於我</button>
+                    <div class="nav-dropdown" data-dropdown>
+                        <button type="button" class="nav-dropdown-trigger" data-view-group="projects" aria-expanded="false" aria-haspopup="true">
+                            <span>專案</span>
+                            <i class="fa-solid fa-chevron-down nav-dropdown-caret"></i>
+                        </button>
+                        <div class="nav-dropdown-menu" id="projectDropdownMenu" role="menu"></div>
+                    </div>
+                    <button type="button" data-view="book">書籍</button>
+                    <button type="button" data-view="knowledge">個人知識庫</button>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <!-- 首頁 -->
+    <main id="view-home" class="view-panel is-active">
+        <div class="container">
+            <section class="hero">
+                <div class="hero-content">
+                    <div class="hero-greeting">
+                        <span class="avatar-icon">👨‍💻<span class="online-indicator"></span></span>
+                        <h1>Welcome !</h1>
+                    </div>
+                    <p class="hero-subtitle">歡迎來到我的 <span class="highlight">個人網站</span>。</p>
+                    <p class="hero-desc">
+                        這裡記錄我在電子工程領域的學習與實作，也收藏平時的攝影作品、閱讀心得，以及生活中值得留下的事物。<br>
+                        <span class="muted-note">// 目前網站才剛建置，有很多內容還沒有齊全</span>
+                    </p>
+                    <button type="button" class="btn-primary" data-view="about">
+                        關於我 <i class="fa-solid fa-arrow-right"></i>
+                    </button>
+                </div>
+            </section>
+
+            <section class="section">
+                <div class="section-header">
+                    <h2>專案與實作</h2>
+                    <button type="button" class="view-all" data-view="projects">查看全部專案 <i class="fa-solid fa-arrow-right"></i></button>
+                </div>
+                <div class="home-project-grid" id="homeLatestProjects"></div>
+            </section>
+
+            <div class="two-col-sections">
+                <section class="section">
+                    <div class="section-header">
+                        <h2>近期文章</h2>
+                        <button type="button" class="view-all" data-view="knowledge">更多文章 <i class="fa-solid fa-arrow-right"></i></button>
+                    </div>
+                    <div class="home-post-list" id="homeLatestPosts"></div>
+                </section>
+
+                <section class="section">
+                    <div class="section-header">
+                        <h2>目前關注領域</h2>
+                    </div>
+                    <div class="home-focus-box" id="homeFocusArea">
+                        <!-- 在這裡填入你想顯示的目前關注領域內容 -->
+                        <p class="home-placeholder-text">待填寫目前關注領域。</p>
+                    </div>
+                </section>
+            </div>
+        </div>
+    </main>
+
+    <!-- 關於我 -->
+    <main id="view-about" class="view-panel">
+        <div class="container">
+            <div class="page-header">
+                <span class="page-square"></span>
+                <h1 class="page-title">About Me</h1>
+            </div>
+
+            <div class="bio-column">
+                <section class="bio-plain">
+                    <h2 class="section-kicker">BIOGRAPHY</h2>
+                    <p>
+                        我是柏安，走的是電子工程這條路。平常喜歡把複雜的系統拆成清楚的小塊來做，不管是電路、機器人專題還是自動化腳本，能穩穩跑起來、方便維護最重要。
+                    </p>
+                    <p>
+                        不寫程式或看電路時，喜歡出門拍拍照、烤點心，讓自己慢下來調整節奏。
+                    </p>
+                </section>
+
+                <section class="interest-section">
+                    <h2 class="section-kicker">INTERESTS</h2>
+                    <ul class="interest-list">
+                        <li><strong>攝影與走走：</strong>拍海港、山城、夜景與街頭日常。</li>
+                        <li><strong>烘焙：</strong>量比例、顧溫度，把專注放在動手做出點心上。</li>
+                        <li><strong>調整節奏：</strong>狀態亂掉時放慢步調，重新把生活與作息理順。</li>
+                    </ul>
+                </section>
+
+                <section class="spec-section">
+                    <h2 class="section-kicker">TOOLS</h2>
+                    <div class="spec-list">
+                        <div class="spec-row">
+                            <span class="spec-key">Hardware / IC</span>
+                            <div class="tag-group">
+                                <span class="tag">電子電路</span>
+                                <span class="tag">數位邏輯</span>
+                                <span class="tag">FPGA</span>
+                                <span class="tag">OrCAD</span>
+                                <span class="tag">CMOS Layout / HSPICE</span>
+                            </div>
+                        </div>
+                        <div class="spec-row">
+                            <span class="spec-key">Robotics / Code</span>
+                            <div class="tag-group">
+                                <span class="tag">ROS 2</span>
+                                <span class="tag">Python</span>
+                                <span class="tag">C / C++</span>
+                                <span class="tag">Linux</span>
+                                <span class="tag">MATLAB</span>
+                            </div>
+                        </div>
+                        <div class="spec-row">
+                            <span class="spec-key">Notes / Workflow</span>
+                            <div class="tag-group">
+                                <span class="tag">Markdown</span>
+                                <span class="tag">Obsidian</span>
+                                <span class="tag">Git</span>
+                                <span class="tag">VS Code</span>
+                                <span class="tag">GitHub Pages</span>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <section class="goal-callout">
+                    <h2 class="section-kicker">CURRENT GOALS</h2>
+                    <ul class="goal-list">
+                        <li><span class="goal-tag">升學規劃</span><span>推進研究所面談與後續準備，持續補強基礎科目</span></li>
+                        <li><span class="goal-tag">機器人</span><span>設計家用陪伴型機器人結構與系統整合</span></li>
+                        <li><span class="goal-tag">知識庫</span><span>整理筆記與實作紀錄，讓網站與工作流維持精簡好顧</span></li>
+                    </ul>
+                </section>
+
+                <section class="panel-block">
+                    <div class="panel-header">
+                        <h2 class="section-kicker" style="margin-bottom: 0;">PROJECT</h2>
+                        <span class="panel-sub">SELECTED</span>
+                    </div>
+                    <ul class="ledger-list">
+                        <li><span class="ledger-key">空地協同</span><span>異質載具空地協同監測系統與邊緣視覺辨識</span></li>
+                        <li><span class="ledger-key">ROS 2</span><span>自主巡檢移動機器人（感測融合、導航與視覺）</span></li>
+                        <li><span class="ledger-key">硬體流程</span><span>小板電路設計、layout 規則與自動化產生工作流</span></li>
+                        <li><span class="ledger-key">IC / 通訊</span><span>CMOS 乘法器版圖與模擬、FPGA 監測與 OFDM 模擬</span></li>
+                    </ul>
+                </section>
+
+                <section class="panel-block">
+                    <div class="panel-header">
+                        <h2 class="section-kicker" style="margin-bottom: 0;">EVENT</h2>
+                        <span class="panel-sub">YYYY.MM</span>
+                    </div>
+                    <ul class="ledger-list">
+                        <li><span class="ledger-key">2026.07</span><span>硬體研發實習</span></li>
+                        <li><span class="ledger-key">2026.06</span><span>全國行動通訊專題創意競賽 優勝</span></li>
+                        <li><span class="ledger-key">2026.05</span><span>系上實務專題競賽 第二名</span></li>
+                        <li><span class="ledger-key">2025.09</span><span>擔任程式與機器人講師／助教</span></li>
+                        <li><span class="ledger-key">2023.05</span><span>全國技能競賽北區分區電子職類 第三名</span></li>
+                        <li><span class="ledger-key">2022.11</span><span>全國工業類學生技藝競賽數位電子 第一名</span></li>
+                    </ul>
+                </section>
+            </div>
+        </div>
+    </main>
+
+    <!-- 專案 -->
+    <main id="view-projects" class="view-panel">
+        <div class="container">
+            <div class="page-header">
+                <span class="page-square"></span>
+                <h1 class="page-title">Projects</h1>
+            </div>
+
+            <div class="bio-column">
+                <div id="projectCardsView" class="project-cards-list"></div>
+
+                <div id="projectArticleView" style="display: none;">
+                    <div style="margin-bottom: 1.25rem;">
+                        <button type="button" id="backToProjectsBtn" class="view-all">
+                            <i class="fa-solid fa-arrow-left"></i> 返回專案清單
+                        </button>
+                    </div>
+                    <article class="note-container" id="projectReader"></article>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- 書籍 -->
+    <main id="view-book" class="view-panel">
+        <div class="container">
+            <div class="page-header">
+                <span class="page-square"></span>
+                <h1 class="page-title">Books</h1>
+            </div>
+
+            <div id="bookCardsView" class="book-grid"></div>
+
+            <div id="bookArticleView" class="bio-column" style="display: none;">
+                <div style="margin-bottom: 1.25rem;">
+                    <button type="button" id="backToBooksBtn" class="view-all">
+                        <i class="fa-solid fa-arrow-left"></i> 返回書架
+                    </button>
+                </div>
+                <article class="note-container" id="bookReader"></article>
+            </div>
+        </div>
+    </main>
+
+    <!-- 個人知識庫 -->
+    <div id="view-knowledge" class="view-panel">
+        <div class="sidebar-backdrop" id="sidebarBackdrop"></div>
+        <div class="vault-layout" id="vaultLayout">
+            <aside class="sidebar" id="sidebar">
+                <div class="sidebar-inner">
+                    <div class="sidebar-header">
+                        <span class="sidebar-title">VAULT</span>
+                        <div class="sidebar-header-actions">
+                            <span class="note-count" id="noteCount">0 notes</span>
+                            <button type="button" class="collapse-btn" id="collapseSidebarBtn" aria-label="收合側邊欄" title="收合側邊欄">
+                                <i class="fa-solid fa-angles-left"></i>
+                            </button>
+                        </div>
+                    </div>
+                    <div class="file-tree" id="fileTree"></div>
+                </div>
+            </aside>
+
+            <main class="note-main">
+                <div class="note-toolbar">
+                    <button type="button" class="expand-btn" id="expandSidebarBtn" aria-label="展開側邊欄" title="展開側邊欄">
+                        <i class="fa-solid fa-angles-right"></i>
+                    </button>
+
+                    <div class="note-search-wrap" id="noteSearchWrap">
+                        <div class="note-search-box">
+                            <i class="fa-solid fa-magnifying-glass note-search-icon"></i>
+                            <input
+                                type="search"
+                                id="noteSearchInput"
+                                class="note-search-input"
+                                placeholder="搜尋筆記..."
+                                aria-label="搜尋筆記"
+                                autocomplete="off"
+                            >
+                            <button
+                                type="button"
+                                id="noteSearchClearBtn"
+                                class="note-search-clear"
+                                aria-label="清除搜尋"
+                                title="清除搜尋"
+                            >
+                                <i class="fa-solid fa-xmark"></i>
+                            </button>
+                        </div>
+                        <div class="note-search-results" id="noteSearchResults" role="listbox"></div>
+                    </div>
+                </div>
+                <article class="note-container" id="noteReader"></article>
+            </main>
+        </div>
+    </div>
+
+    <!-- 新增筆記彈窗 -->
+    <div class="modal-backdrop" id="addNoteModal" aria-hidden="true">
+        <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="addNoteTitle">
+            <div class="modal-header">
+                <h2 id="addNoteTitle">產生 notes-list.js 項目</h2>
+                <button type="button" class="modal-close" id="closeAddNoteBtn" aria-label="關閉">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+
+            <form id="addNoteForm" class="modal-form">
+                <div class="form-field">
+                    <span>分類去向（target，皆會保留在個人知識庫）</span>
+                    <div class="target-selector" role="radiogroup" aria-label="分類去向">
+                        <button type="button" class="target-option is-active" data-target-value="note">
+                            <i class="fa-regular fa-file-lines"></i>
+                            <span>一般資料</span>
+                        </button>
+                        <button type="button" class="target-option" data-target-value="book">
+                            <i class="fa-solid fa-book"></i>
+                            <span>書籍</span>
+                        </button>
+                        <button type="button" class="target-option" data-target-value="project">
+                            <i class="fa-solid fa-diagram-project"></i>
+                            <span>專案</span>
+                        </button>
+                    </div>
+                </div>
+
+                <label class="form-field">
+                    <span>資料夾（可選現有或自行輸入）</span>
+                    <input type="text" id="noteFolderInput" list="existingFolderList" placeholder="例如：電子學 或 電子學/OPA" required>
+                </label>
+
+                <label class="form-field">
+                    <span>標題（側邊欄與卡片顯示名稱）</span>
+                    <input type="text" id="noteTitleInput" placeholder="例如：MOSFET" required>
+                </label>
+
+                <label class="form-field">
+                    <span>Markdown 檔案路徑</span>
+                    <input type="text" id="notePathInput" placeholder="例如：./vault/電子學/MOSFET.md" required>
+                </label>
+
+                <div class="form-row-two">
+                    <label class="form-field">
+                        <span>系列（series，選填；同系列可上下篇切換）</span>
+                        <input type="text" id="noteSeriesInput" list="existingSeriesList" placeholder="例如：electronics">
+                    </label>
+                    <label class="form-field">
+                        <span>日期（date）</span>
+                        <input type="date" id="noteDateInput" required>
+                    </label>
+                </div>
+
+                <!-- 書籍專屬欄位 -->
+                <div id="bookExtraFields" class="extra-fields-group" style="display: none;">
+                    <div class="form-row-two">
+                        <label class="form-field">
+                            <span>作者（author，選填）</span>
+                            <input type="text" id="bookAuthorInput" placeholder="例如：冒牌生">
+                        </label>
+                        <label class="form-field">
+                            <span>評分（rating，選填）</span>
+                            <input type="number" id="bookRatingInput" min="0" max="5" step="0.5" placeholder="例如：3">
+                        </label>
+                    </div>
+                    <label class="form-field">
+                        <span>書封圖片（cover，選填；留空則自動抓 .md 第一張圖）</span>
+                        <input type="text" id="bookCoverInput" placeholder="例如：Pasted image 20261125141344.png">
+                    </label>
+                </div>
+
+                <!-- 專案專屬欄位 -->
+                <div id="projectExtraFields" class="extra-fields-group" style="display: none;">
+                    <label class="form-field">
+                        <span>專案簡介（summary，選填；顯示在專案卡片上）</span>
+                        <input type="text" id="projectSummaryInput" placeholder="例如：整合感測與導航的自主巡檢系統">
+                    </label>
+                    <label class="form-field">
+                        <span>技術標籤（tags，選填；用逗號分隔）</span>
+                        <input type="text" id="projectTagsInput" placeholder="例如：Python, ROS 2, OpenCV">
+                    </label>
+                    <label class="form-field">
+                        <span>專案縮圖（cover，選填；留空則自動抓 .md 第一張圖）</span>
+                        <input type="text" id="projectCoverInput" placeholder="例如：Pasted image 20261125141344.png">
+                    </label>
+                </div>
+
+                <datalist id="existingFolderList"></datalist>
+                <datalist id="existingSeriesList"></datalist>
+
+                <div class="snippet-box">
+                    <div class="snippet-header">
+                        <span>複製到 <code>notes-list.js</code> 的程式碼</span>
+                        <button type="button" class="copy-btn" id="copySnippetBtn">
+                            <i class="fa-regular fa-copy"></i>
+                            <span>複製</span>
+                        </button>
+                    </div>
+                    <pre><code id="snippetOutput"></code></pre>
+                </div>
+
+                <div class="modal-actions">
+                    <button type="button" class="btn-secondary" id="cancelAddNoteBtn">關閉</button>
+                    <button type="submit" class="btn-dark">複製並關閉</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <footer class="footer">
+        <div class="footer-container">
+            <div>
+                <h3>Personal Website</h3>
+                <p>© 2026 Personal Website. All rights reserved.</p>
+            </div>
+            <div class="social-links">
+                <a href="https://github.com/andy3162584" target="_blank" aria-label="GitHub">
+                    <i class="fa-brands fa-github"></i>
+                </a>
+                <a href="https://www.linkedin.com/in/%E6%9F%8F%E5%AE%89-%E9%99%B3-6a9330448/" target="_blank" aria-label="LinkedIn">
+                    <i class="fa-brands fa-linkedin-in"></i>
+                </a>
+                <a href="https://www.instagram.com/an.logs_/" target="_blank" aria-label="Instagram">
+                    <i class="fa-brands fa-instagram"></i>
+                </a>
+                <a href="https://www.threads.com/@an.logs_?hl=zh-tw" target="_blank" aria-label="Threads">
+                    <i class="fa-brands fa-threads"></i>
+                </a>
+            </div>
+        </div>
+    </footer>
+
+    <script src="notes-list.js"></script>
+    <script>
+        const VIEWS = ['home', 'about', 'projects', 'book', 'knowledge'];
+
+        const DEFAULT_NOTES = [
+            {
+                id: 'electronics-bjt',
+                folder: '電子學',
+                title: 'BJT',
+                path: './vault/電子學/BJT.md',
+                series: 'electronics',
+                target: 'note',
+                date: '2026-12-01'
+            }
+        ];
+        const NOTE_FILES = Array.isArray(window.NOTE_FILES) && window.NOTE_FILES.length
+            ? window.NOTE_FILES
+            : DEFAULT_NOTES;
+
+        const MOBILE_BREAKPOINT = 820;
+        const state = {
+            currentView: 'home',
+            activeNoteId: NOTE_FILES[0]?.id || '',
+            collapsedFolders: {},
+            sidebarCollapsed: window.innerWidth <= MOBILE_BREAKPOINT,
+            searchQuery: '',
+            modalTarget: 'note',
+            cache: {}
+        };
+
+        const openAddNoteBtn = document.getElementById('openAddNoteBtn');
+        const sidebarToggleEl = document.getElementById('sidebarToggle');
+        const dropdownEl = document.querySelector('[data-dropdown]');
+        const dropdownTrigger = dropdownEl.querySelector('.nav-dropdown-trigger');
+        const projectDropdownMenuEl = document.getElementById('projectDropdownMenu');
+
+        const homeLatestProjectsEl = document.getElementById('homeLatestProjects');
+        const homeLatestPostsEl = document.getElementById('homeLatestPosts');
+
+        const projectCardsViewEl = document.getElementById('projectCardsView');
+        const projectArticleViewEl = document.getElementById('projectArticleView');
+        const projectReaderEl = document.getElementById('projectReader');
+        const backToProjectsBtnEl = document.getElementById('backToProjectsBtn');
+
+        const bookCardsViewEl = document.getElementById('bookCardsView');
+        const bookArticleViewEl = document.getElementById('bookArticleView');
+        const bookReaderEl = document.getElementById('bookReader');
+        const backToBooksBtnEl = document.getElementById('backToBooksBtn');
+
+        function escapeHtml(str) {
+            return String(str)
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;');
+        }
+
+        function safeDecode(str) {
+            try {
+                return decodeURIComponent(str);
+            } catch {
+                return str;
+            }
+        }
+
+        function getNoteTarget(note) {
+            const raw = String(note?.target || 'note').trim().toLowerCase();
+            if (raw === 'book' || raw === 'books' || raw === '書籍') return 'book';
+            if (raw === 'project' || raw === 'projects' || raw === '專案') return 'project';
+            return 'note';
+        }
+
+        function getTodayDateString() {
+            const now = new Date();
+            const y = now.getFullYear();
+            const m = String(now.getMonth() + 1).padStart(2, '0');
+            const d = String(now.getDate()).padStart(2, '0');
+            return `${y}-${m}-${d}`;
+        }
+
+        function parseNoteTimestamp(note) {
+            const raw = String(note?.date || '').trim();
+            if (!raw) return null;
+            const match = raw.match(/^(\d{4})[-/](\d{1,2})[-/](\d{1,2})$/);
+            if (match) {
+                return new Date(Number(match[1]), Number(match[2]) - 1, Number(match[3])).getTime();
+            }
+            const ts = Date.parse(raw);
+            return Number.isNaN(ts) ? null : ts;
+        }
+
+        function sortByDateDesc(items) {
+            return items
+                .map((item, idx) => ({ item, idx, ts: parseNoteTimestamp(item) }))
+                .sort((a, b) => {
+                    if (a.ts !== null && b.ts !== null && a.ts !== b.ts) {
+                        return b.ts - a.ts;
+                    }
+                    if (a.ts !== null && b.ts === null) return -1;
+                    if (a.ts === null && b.ts !== null) return 1;
+                    return b.idx - a.idx;
+                })
+                .map(({ item }) => item);
+        }
+
+        function extractFrontmatter(raw) {
+            const text = String(raw || '').replace(/\r\n/g, '\n');
+            const meta = {};
+            if (!text.startsWith('---\n')) {
+                return { meta, body: text };
+            }
+            const endIdx = text.indexOf('\n---', 4);
+            if (endIdx === -1) {
+                return { meta, body: text };
+            }
+
+            const fmBlock = text.slice(4, endIdx);
+            fmBlock.split('\n').forEach((line) => {
+                const colonIdx = line.indexOf(':');
+                if (colonIdx === -1) return;
+                const key = line.slice(0, colonIdx).trim().toLowerCase();
+                let val = line.slice(colonIdx + 1).trim();
+                val = val.replace(/^["']|["']$/g, '');
+                if (key) meta[key] = val;
+            });
+
+            return {
+                meta,
+                body: text.slice(endIdx + 4).replace(/^\n/, '')
+            };
+        }
+
+        function stripFrontmatter(raw) {
+            return extractFrontmatter(raw).body;
+        }
+
+        function normalizeImageUrl(rawPath) {
+            const trimmed = String(rawPath || '').trim();
+            if (!trimmed) return '';
+            if (/^(https?:\/\/|data:)/i.test(trimmed)) return trimmed;
+            const cleanName = safeDecode(
+                trimmed
+                    .replace(/^(\.\/|\/)?images\//i, '')
+                    .replace(/^(\.\/|\.\.\/)+/, '')
+            );
+            return `./images/${cleanName.replace(/ /g, '%20')}`;
+        }
+
+        function extractFirstImageFromMd(mdText) {
+            const wikiMatch = mdText.match(/!\[\[([^\]]+)\]\]/);
+            if (wikiMatch) {
+                const fileName = wikiMatch[1].split('|')[0].trim();
+                return normalizeImageUrl(fileName);
+            }
+            const mdMatch = mdText.match(/!\[[^\]]*\]\(([^)]+)\)/);
+            if (mdMatch) {
+                return normalizeImageUrl(mdMatch[1].trim());
+            }
+            return '';
+        }
+
+        function parseTags(rawTags) {
+            if (Array.isArray(rawTags)) {
+                return rawTags.map((t) => String(t).trim()).filter(Boolean);
+            }
+            return String(rawTags || '')
+                .replace(/^\[|\]$/g, '')
+                .split(',')
+                .map((t) => t.trim().replace(/^["']|["']$/g, ''))
+                .filter(Boolean);
+        }
+
+        async function fetchCachedMarkdown(cacheKey, path) {
+            if (!path) return '';
+            if (!state.cache[cacheKey]) {
+                const res = await fetch(`${path}?t=${Date.now()}`, { cache: 'no-store' });
+                if (!res.ok) throw new Error(`無法讀取 ${path} (HTTP ${res.status})`);
+                state.cache[cacheKey] = await res.text();
+            }
+            return state.cache[cacheKey];
+        }
+
+        /* 專案清單、下拉選單與閱讀器（僅收錄 notes-list.js 中 target: 'project'） */
+        function getAllProjectItems() {
+            return NOTE_FILES
+                .filter((n) => getNoteTarget(n) === 'project')
+                .map((note) => ({
+                    id: note.id,
+                    folder: note.folder || '專案',
+                    title: note.title,
+                    summary: note.summary || '',
+                    tags: parseTags(note.tags),
+                    cover: note.cover || '',
+                    date: note.date || '',
+                    path: note.path,
+                    cacheKey: `note:${note.id}`
+                }));
+        }
+
+        function getLatestThreeProjects() {
+            return sortByDateDesc(getAllProjectItems()).slice(0, 3);
+        }
+
+        function getLatestThreeArticleNotes() {
+            const notes = NOTE_FILES.filter((n) => getNoteTarget(n) === 'note');
+            return sortByDateDesc(notes).slice(0, 3);
+        }
+
+        function renderHomeLatestProjects() {
+            if (!homeLatestProjectsEl) return;
+            const latest = getLatestThreeProjects();
+
+            if (latest.length === 0) {
+                homeLatestProjectsEl.innerHTML = '';
+                return;
+            }
+
+            homeLatestProjectsEl.innerHTML = latest.map((proj) => {
+                const tagsHtml = proj.tags.length
+                    ? `<div class="tag-group">${proj.tags.map((t) => `<span class="tag">${escapeHtml(t)}</span>`).join('')}</div>`
+                    : '';
+                return `
+                    <article class="home-project-card" data-home-project-id="${escapeHtml(proj.id)}">
+                        <h3>${escapeHtml(proj.title)}</h3>
+                        ${proj.summary ? `<p>${escapeHtml(proj.summary)}</p>` : ''}
+                        ${tagsHtml}
+                    </article>
+                `;
+            }).join('');
+
+            homeLatestProjectsEl.querySelectorAll('[data-home-project-id]').forEach((card) => {
+                card.addEventListener('click', async () => {
+                    const projId = card.getAttribute('data-home-project-id');
+                    await setView('projects', projId);
+                });
+            });
+        }
+
+        function renderHomeLatestPosts() {
+            if (!homeLatestPostsEl) return;
+            const latestPosts = getLatestThreeArticleNotes();
+
+            if (latestPosts.length === 0) {
+                homeLatestPostsEl.innerHTML = '';
+                return;
+            }
+
+            homeLatestPostsEl.innerHTML = latestPosts.map((note) => {
+                const meta = [note.date, note.folder, note.series].filter(Boolean).join(' · ');
+                return `
+                    <button type="button" class="home-post-item" data-home-note-id="${escapeHtml(note.id)}">
+                        <span class="home-post-title">${escapeHtml(note.title)}</span>
+                        ${meta ? `<span class="home-post-meta">${escapeHtml(meta)}</span>` : ''}
+                    </button>
+                `;
+            }).join('');
+
+            homeLatestPostsEl.querySelectorAll('[data-home-note-id]').forEach((btn) => {
+                btn.addEventListener('click', async () => {
+                    const noteId = btn.getAttribute('data-home-note-id');
+                    await setView('knowledge');
+                    await selectNote(noteId);
+                });
+            });
+        }
+
+        function syncProjectDropdown() {
+            const projects = getAllProjectItems();
+            const dynamicItemsHtml = projects.map((proj) => `
+                <button type="button" data-view="projects" data-project-id="${escapeHtml(proj.id)}" role="menuitem">
+                    ${escapeHtml(proj.title)}
+                </button>
+            `).join('');
+
+            projectDropdownMenuEl.innerHTML = `
+                <button type="button" data-view="projects" role="menuitem">全部專案</button>
+                ${projects.length ? `<div class="nav-dropdown-divider"></div>${dynamicItemsHtml}` : ''}
+            `;
+
+            projectDropdownMenuEl.querySelectorAll('[data-view]').forEach((el) => {
+                el.addEventListener('click', () => {
+                    setView(el.dataset.view, el.dataset.projectId || '');
+                    dropdownEl.classList.remove('is-open');
+                    dropdownTrigger.setAttribute('aria-expanded', 'false');
+                });
+            });
+        }
+
+        async function renderProjectCards() {
+            const projects = sortByDateDesc(getAllProjectItems());
+            if (projects.length === 0) {
+                projectCardsViewEl.innerHTML = '';
+                return;
+            }
+
+            const resolvedProjects = await Promise.all(projects.map(async (proj) => {
+                let rawText = state.cache[proj.cacheKey] || '';
+                if (!rawText && proj.path) {
+                    try {
+                        rawText = await fetchCachedMarkdown(proj.cacheKey, proj.path);
+                    } catch {
+                        // 忽略讀取錯誤，使用物件欄位顯示
+                    }
+                }
+                const { meta, body } = extractFrontmatter(rawText);
+                const summary = String(proj.summary || meta.summary || meta.description || '').trim();
+                const tags = proj.tags.length ? proj.tags : parseTags(meta.tags);
+                const cover = normalizeImageUrl(proj.cover || meta.cover || extractFirstImageFromMd(body));
+                return { ...proj, summary, tags, cover };
+            }));
+
+            projectCardsViewEl.innerHTML = resolvedProjects.map((proj) => {
+                const tagsHtml = proj.tags.length
+                    ? `<div class="tag-group">${proj.tags.map((t) => `<span class="tag">${escapeHtml(t)}</span>`).join('')}</div>`
+                    : '';
+                const thumbHtml = proj.cover
+                    ? `<div class="project-card-thumb"><img src="${escapeHtml(proj.cover)}" alt="${escapeHtml(proj.title)}"></div>`
+                    : '';
+                return `
+                    <article class="project-card ${proj.cover ? 'has-thumb' : ''}" data-project-id="${escapeHtml(proj.id)}">
+                        ${thumbHtml}
+                        <div class="project-card-content">
+                            <h3>${escapeHtml(proj.title)}</h3>
+                            ${proj.summary ? `<p>${escapeHtml(proj.summary)}</p>` : ''}
+                            ${tagsHtml}
+                        </div>
+                    </article>
+                `;
+            }).join('');
+
+            projectCardsViewEl.querySelectorAll('.project-card[data-project-id]').forEach((card) => {
+                card.addEventListener('click', () => {
+                    openProjectArticle(card.dataset.projectId);
+                    window.scrollTo({ top: 0, behavior: 'smooth' });
+                });
+            });
+        }
+
+        function showProjectList() {
+            projectArticleViewEl.style.display = 'none';
+            projectCardsViewEl.style.display = 'flex';
+        }
+
+        async function openProjectArticle(projectId) {
+            const proj = getAllProjectItems().find((p) => p.id === projectId);
+            if (!proj) {
+                showProjectList();
+                return;
+            }
+            projectCardsViewEl.style.display = 'none';
+            projectArticleViewEl.style.display = 'block';
+            await loadMarkdownIntoReader(proj, projectReaderEl, proj.cacheKey, { showPager: false });
+        }
+
+        backToProjectsBtnEl.addEventListener('click', () => {
+            showProjectList();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+
+        /* 書籍書架與閱讀器（自動同步 target: 'book'） */
+        async function resolveBookItem(note) {
+            const cacheKey = `note:${note.id}`;
+            let rawText = state.cache[cacheKey] || '';
+
+            if (!rawText && note.path) {
+                try {
+                    rawText = await fetchCachedMarkdown(cacheKey, note.path);
+                } catch {
+                    // 抓不到檔案時退回物件 metadata
+                }
+            }
+
+            const { meta, body } = extractFrontmatter(rawText);
+            const author = String(note.author || meta.author || '').trim();
+            const ratingRaw = note.rating ?? meta.rating ?? '';
+            const ratingNum = Number(ratingRaw);
+            const cover = normalizeImageUrl(
+                note.cover || meta.cover || extractFirstImageFromMd(body)
+            );
+
+            return {
+                id: note.id,
+                title: note.title,
+                path: note.path,
+                author,
+                rating: Number.isFinite(ratingNum) && ratingNum > 0 ? ratingNum : null,
+                cover
+            };
+        }
+
+        function showBookShelf() {
+            bookArticleViewEl.style.display = 'none';
+            bookCardsViewEl.style.display = 'grid';
+        }
+
+        async function openBookArticle(bookId) {
+            const note = NOTE_FILES.find((n) => n.id === bookId);
+            if (!note) {
+                showBookShelf();
+                return;
+            }
+            bookCardsViewEl.style.display = 'none';
+            bookArticleViewEl.style.display = 'block';
+            await loadMarkdownIntoReader(note, bookReaderEl, `note:${note.id}`, { showPager: false });
+        }
+
+        async function renderBookShelf() {
+            if (!bookCardsViewEl) return;
+            const bookNotes = NOTE_FILES.filter((n) => getNoteTarget(n) === 'book');
+
+            if (bookNotes.length === 0) {
+                bookCardsViewEl.innerHTML = '';
+                return;
+            }
+
+            const items = await Promise.all(bookNotes.map(resolveBookItem));
+            bookCardsViewEl.innerHTML = '';
+
+            items.forEach((book) => {
+                const card = document.createElement('button');
+                card.type = 'button';
+                card.className = 'book-card';
+
+                const ratingHtml = book.rating
+                    ? `<span class="book-stars"><i class="fa-solid fa-star"></i><span>${escapeHtml(book.rating)}</span></span>`
+                    : `<span class="book-meta-value">—</span>`;
+
+                card.innerHTML = `
+                    <div class="book-cover-wrap">
+                        ${book.cover
+                            ? `<img src="${escapeHtml(book.cover)}" alt="${escapeHtml(book.title)}">`
+                            : `<span class="book-cover-placeholder">NO COVER</span>`
+                        }
+                    </div>
+                    <div class="book-card-body">
+                        <h3 class="book-title">${escapeHtml(book.title)}</h3>
+                        <div class="book-meta-row">
+                            <div>
+                                <div class="book-meta-label">author</div>
+                                <div class="book-meta-value">${escapeHtml(book.author || '—')}</div>
+                            </div>
+                            <div class="book-rating-block">
+                                <div class="book-meta-label">評分</div>
+                                ${ratingHtml}
+                            </div>
+                        </div>
+                    </div>
+                `;
+
+                card.addEventListener('click', () => {
+                    openBookArticle(book.id);
+                    window.scrollTo({ top: 0, behavior: 'smooth' });
+                });
+
+                bookCardsViewEl.appendChild(card);
+            });
+        }
+
+        backToBooksBtnEl.addEventListener('click', () => {
+            showBookShelf();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+
+        /* 分頁切換 */
+        async function setView(viewName, projectId = '') {
+            if (!VIEWS.includes(viewName)) return;
+            state.currentView = viewName;
+
+            VIEWS.forEach((v) => {
+                document.getElementById(`view-${v}`).classList.toggle('is-active', v === viewName);
+            });
+
+            document.querySelectorAll('.nav-links > button').forEach((btn) => {
+                btn.classList.toggle('active', btn.dataset.view === viewName);
+            });
+            dropdownTrigger.classList.toggle('active', viewName === 'projects');
+
+            const isKnowledge = viewName === 'knowledge';
+            openAddNoteBtn.classList.toggle('is-visible', isKnowledge);
+            sidebarToggleEl.classList.toggle('is-vault-active', isKnowledge);
+            syncSidebarState();
+
+            if (viewName === 'home') {
+                renderHomeLatestProjects();
+                renderHomeLatestPosts();
+            } else if (viewName === 'projects') {
+                await renderProjectCards();
+                if (projectId) {
+                    await openProjectArticle(projectId);
+                } else {
+                    showProjectList();
+                }
+            } else if (viewName === 'book') {
+                await renderBookShelf();
+                showBookShelf();
+            }
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        document.querySelectorAll('[data-view]').forEach((el) => {
+            el.addEventListener('click', () => {
+                setView(el.dataset.view, el.dataset.projectId || '');
+                dropdownEl.classList.remove('is-open');
+                dropdownTrigger.setAttribute('aria-expanded', 'false');
+            });
+        });
+
+        dropdownTrigger.addEventListener('click', (e) => {
+            e.stopPropagation();
+            const isOpen = dropdownEl.classList.toggle('is-open');
+            dropdownTrigger.setAttribute('aria-expanded', String(isOpen));
+        });
+
+        /* 共用 Markdown + 圖片（./images/）+ LaTeX 渲染 */
+        function normalizeMarkdownImages(md) {
+            const imageDir = './images';
+
+            let out = md.replace(/!\[\[([^\]]+)\]\]/g, (_, rawTarget) => {
+                const cleanFile = safeDecode(rawTarget.split('|')[0].trim());
+                const encodedFile = cleanFile.replace(/ /g, '%20');
+                return `![${cleanFile}](${imageDir}/${encodedFile})`;
+            });
+
+            out = out.replace(/!\[([^\]]*)\]\(([^)]+)\)/g, (match, alt, src) => {
+                const trimmed = src.trim();
+                if (/^(https?:\/\/|data:)/i.test(trimmed)) {
+                    return `![${alt}](${trimmed})`;
+                }
+                const cleanName = safeDecode(
+                    trimmed
+                        .replace(/^(\.\/|\/)?images\//i, '')
+                        .replace(/^(\.\/|\.\.\/)+/, '')
+                );
+                const encodedName = cleanName.replace(/ /g, '%20');
+                return `![${alt}](${imageDir}/${encodedName})`;
+            });
+
+            return out;
+        }
+
+        function renderMarkdownWithMath(rawMd) {
+            const mathBlocks = [];
+            const protectMath = (text) => {
+                return text
+                    .replace(/\$\$([\s\S]+?)\$\$/g, (m) => {
+                        const idx = mathBlocks.push(m) - 1;
+                        return `@@MATH_BLOCK_${idx}@@`;
+                    })
+                    .replace(/(?<!\$)\$(?!\$)([^$\n]+?)(?<!\$)\$(?!\$)/g, (m) => {
+                        const idx = mathBlocks.push(m) - 1;
+                        return `@@MATH_INLINE_${idx}@@`;
+                    });
+            };
+
+            const restoreMath = (html) => {
+                return html.replace(/@@MATH_(BLOCK|INLINE)_(\d+)@@/g, (_, __, idx) => {
+                    return mathBlocks[Number(idx)] ?? '';
+                });
+            };
+
+            const normalizedMd = normalizeMarkdownImages(rawMd);
+            const protectedMd = protectMath(normalizedMd);
+            const parsedHtml = window.marked
+                ? marked.parse(protectedMd)
+                : `<pre>${escapeHtml(normalizedMd)}</pre>`;
+
+            return restoreMath(parsedHtml);
+        }
+
+        function getSeriesNeighbors(noteId) {
+            const idx = NOTE_FILES.findIndex((n) => n.id === noteId);
+            if (idx === -1) return { prevNote: null, nextNote: null };
+
+            const current = NOTE_FILES[idx];
+            const currentSeries = String(current.series || '').trim();
+            if (!currentSeries) {
+                return { prevNote: null, nextNote: null };
+            }
+
+            const prevCandidate = idx > 0 ? NOTE_FILES[idx - 1] : null;
+            const nextCandidate = idx < NOTE_FILES.length - 1 ? NOTE_FILES[idx + 1] : null;
+
+            const prevNote = prevCandidate && String(prevCandidate.series || '').trim() === currentSeries
+                ? prevCandidate
+                : null;
+            const nextNote = nextCandidate && String(nextCandidate.series || '').trim() === currentSeries
+                ? nextCandidate
+                : null;
+
+            return { prevNote, nextNote };
+        }
+
+        function buildNotePagerHtml(noteId) {
+            const { prevNote, nextNote } = getSeriesNeighbors(noteId);
+
+            return `
+                <nav class="note-pager" aria-label="同系列上下篇筆記">
+                    <button
+                        type="button"
+                        class="pager-btn"
+                        data-pager-id="${prevNote ? escapeHtml(prevNote.id) : ''}"
+                        ${prevNote ? '' : 'disabled'}
+                    >
+                        <span class="pager-label">
+                            <i class="fa-solid fa-arrow-left"></i>
+                            <span>上一篇</span>
+                        </span>
+                        <span class="pager-title">${prevNote ? escapeHtml(prevNote.title) : '—'}</span>
+                    </button>
+                    <button
+                        type="button"
+                        class="pager-btn pager-next"
+                        data-pager-id="${nextNote ? escapeHtml(nextNote.id) : ''}"
+                        ${nextNote ? '' : 'disabled'}
+                    >
+                        <span class="pager-label">
+                            <span>下一篇</span>
+                            <i class="fa-solid fa-arrow-right"></i>
+                        </span>
+                        <span class="pager-title">${nextNote ? escapeHtml(nextNote.title) : '—'}</span>
+                    </button>
+                </nav>
+            `;
+        }
+
+        function resolveRelativeMdPath(basePath, rawHref) {
+            const cleanHref = safeDecode(rawHref.replace(/\\/g, '/').trim());
+            const baseDir = String(basePath || '')
+                .replace(/\\/g, '/')
+                .replace(/\/[^/]*$/, '');
+            const combined = cleanHref.startsWith('./') || cleanHref.startsWith('/') || cleanHref.startsWith('vault/')
+                ? cleanHref.replace(/^\//, './')
+                : `${baseDir}/${cleanHref}`;
+
+            const parts = [];
+            combined.replace(/^\.\//, '').split('/').forEach((seg) => {
+                if (!seg || seg === '.') return;
+                if (seg === '..') {
+                    parts.pop();
+                } else {
+                    parts.push(seg);
+                }
+            });
+            return parts.join('/').toLowerCase();
+        }
+
+        function bindInternalMarkdownLinks(readerEl, currentItem) {
+            readerEl.querySelectorAll('.note-body a[href]').forEach((link) => {
+                const rawHref = (link.getAttribute('href') || '').trim();
+                if (!rawHref || /^(https?:\/\/|mailto:|#)/i.test(rawHref)) return;
+
+                const hrefNoQuery = rawHref.split(/[?#]/)[0];
+                const resolvedHref = resolveRelativeMdPath(currentItem?.path || '', hrefNoQuery);
+                const fallbackHref = hrefNoQuery.replace(/\\/g, '/').replace(/^\.\//, '').toLowerCase();
+
+                const targetNote = NOTE_FILES.find((n) => {
+                    const notePath = String(n.path || '')
+                        .replace(/\\/g, '/')
+                        .replace(/^\.\//, '')
+                        .toLowerCase();
+                    return notePath === resolvedHref || notePath === fallbackHref || notePath.endsWith(`/${fallbackHref}`);
+                });
+
+                if (!targetNote) return;
+
+                link.addEventListener('click', async (e) => {
+                    e.preventDefault();
+                    const targetType = getNoteTarget(targetNote);
+                    if (targetType === 'project') {
+                        await setView('projects', targetNote.id);
+                    } else if (targetType === 'book') {
+                        await setView('book');
+                        await openBookArticle(targetNote.id);
+                    } else {
+                        await setView('knowledge');
+                        await selectNote(targetNote.id);
+                    }
+                    window.scrollTo({ top: 0, behavior: 'smooth' });
+                });
+            });
+        }
+
+        async function loadMarkdownIntoReader(item, readerEl, cacheKey, { showPager = false, noteId = '' } = {}) {
+            if (!item) {
+                readerEl.innerHTML = '<p>目前尚無內容。</p>';
+                return;
+            }
+            readerEl.innerHTML = '<p style="color: var(--text-muted);">載入中...</p>';
+            try {
+                const rawMd = await fetchCachedMarkdown(cacheKey, item.path);
+                const cleanMd = stripFrontmatter(rawMd);
+                const bodyHtml = renderMarkdownWithMath(cleanMd);
+                const pagerHtml = showPager ? buildNotePagerHtml(noteId) : '';
+
+                readerEl.innerHTML = `
+                    <div class="note-body">${bodyHtml}</div>
+                    ${pagerHtml}
+                `;
+
+                bindInternalMarkdownLinks(readerEl, item);
+
+                if (showPager) {
+                    readerEl.querySelectorAll('[data-pager-id]').forEach((btn) => {
+                        const targetId = btn.getAttribute('data-pager-id');
+                        if (!targetId || btn.disabled) return;
+                        btn.addEventListener('click', async () => {
+                            await selectNote(targetId);
+                            window.scrollTo({ top: 0, behavior: 'smooth' });
+                        });
+                    });
+                }
+
+                if (window.MathJax && typeof MathJax.typesetPromise === 'function') {
+                    await MathJax.typesetPromise([readerEl]);
+                }
+            } catch (err) {
+                readerEl.innerHTML = `
+                    <p style="color: #DC2626;">讀取失敗：${escapeHtml(err.message)}</p>
+                `;
+            }
+        }
+
+        /* 知識庫多層資料夾樹與搜尋邏輯 */
+        const fileTreeEl = document.getElementById('fileTree');
+        const noteReaderEl = document.getElementById('noteReader');
+        const noteCountEl = document.getElementById('noteCount');
+        const vaultLayoutEl = document.getElementById('vaultLayout');
+        const sidebarEl = document.getElementById('sidebar');
+        const backdropEl = document.getElementById('sidebarBackdrop');
+        const collapseSidebarBtnEl = document.getElementById('collapseSidebarBtn');
+        const expandSidebarBtnEl = document.getElementById('expandSidebarBtn');
+
+        const noteSearchInput = document.getElementById('noteSearchInput');
+        const noteSearchClearBtn = document.getElementById('noteSearchClearBtn');
+        const noteSearchResultsEl = document.getElementById('noteSearchResults');
+
+        function isMobileView() {
+            return window.innerWidth <= MOBILE_BREAKPOINT;
+        }
+
+        function syncSidebarState() {
+            const onKnowledge = state.currentView === 'knowledge';
+            if (!onKnowledge) {
+                sidebarEl.classList.remove('is-open');
+                backdropEl.classList.remove('is-open');
+                return;
+            }
+            if (isMobileView()) {
+                vaultLayoutEl.classList.remove('is-sidebar-collapsed');
+                sidebarEl.classList.toggle('is-open', !state.sidebarCollapsed);
+                backdropEl.classList.toggle('is-open', !state.sidebarCollapsed);
+                expandSidebarBtnEl.classList.remove('is-visible');
+            } else {
+                sidebarEl.classList.remove('is-open');
+                backdropEl.classList.remove('is-open');
+                vaultLayoutEl.classList.toggle('is-sidebar-collapsed', state.sidebarCollapsed);
+                expandSidebarBtnEl.classList.toggle('is-visible', state.sidebarCollapsed);
+            }
+        }
+
+        function getSearchQuery() {
+            return String(state.searchQuery || '').trim().toLowerCase();
+        }
+
+        function matchesSearch(note, query) {
+            if (!query) return true;
+            const title = String(note.title || '').toLowerCase();
+            const folder = String(note.folder || '').toLowerCase();
+            const series = String(note.series || '').toLowerCase();
+            const author = String(note.author || '').toLowerCase();
+            const date = String(note.date || '').toLowerCase();
+            const cachedRaw = String(state.cache[`note:${note.id}`] || '').toLowerCase();
+            return (
+                title.includes(query) ||
+                folder.includes(query) ||
+                series.includes(query) ||
+                author.includes(query) ||
+                date.includes(query) ||
+                cachedRaw.includes(query)
+            );
+        }
+
+        function buildFolderTree(notes) {
+            const root = {
+                name: '',
+                fullPath: '',
+                folders: new Map(),
+                notes: []
+            };
+
+            notes.forEach((note) => {
+                const rawFolder = String(note.folder || '未分類').trim();
+                const parts = rawFolder.split('/').map((s) => s.trim()).filter(Boolean);
+                let current = root;
+                let accPath = '';
+
+                parts.forEach((part) => {
+                    accPath = accPath ? `${accPath}/${part}` : part;
+                    if (!current.folders.has(part)) {
+                        current.folders.set(part, {
+                            name: part,
+                            fullPath: accPath,
+                            folders: new Map(),
+                            notes: []
+                        });
+                    }
+                    if (!(accPath in state.collapsedFolders)) {
+                        state.collapsedFolders[accPath] = true;
+                    }
+                    current = current.folders.get(part);
+                });
+
+                current.notes.push(note);
+            });
+
+            return root;
+        }
+
+        function createNoteElement(note) {
+            const li = document.createElement('li');
+            const btn = document.createElement('button');
+            btn.type = 'button';
+            btn.className = `note-item ${note.id === state.activeNoteId ? 'is-active' : ''}`;
+            const target = getNoteTarget(note);
+            const iconClass = target === 'book'
+                ? 'fa-solid fa-book'
+                : target === 'project'
+                    ? 'fa-solid fa-diagram-project'
+                    : 'fa-regular fa-file-lines';
+            btn.innerHTML = `<i class="${iconClass}"></i><span>${escapeHtml(note.title)}</span>`;
+            btn.addEventListener('click', () => selectNote(note.id));
+            li.appendChild(btn);
+            return li;
+        }
+
+        function renderFolderNode(node) {
+            const isCollapsed = Boolean(state.collapsedFolders[node.fullPath]);
+            const group = document.createElement('div');
+            group.className = 'folder-group';
+
+            const folderBtn = document.createElement('button');
+            folderBtn.type = 'button';
+            folderBtn.className = 'folder-btn';
+            folderBtn.innerHTML = `
+                <i class="fa-solid ${isCollapsed ? 'fa-chevron-right' : 'fa-chevron-down'} folder-caret"></i>
+                <i class="fa-regular fa-folder folder-icon"></i>
+                <span>${escapeHtml(node.name)}</span>
+            `;
+            folderBtn.addEventListener('click', () => {
+                state.collapsedFolders[node.fullPath] = !state.collapsedFolders[node.fullPath];
+                renderTree();
+            });
+
+            const childrenWrap = document.createElement('div');
+            childrenWrap.className = `folder-children ${isCollapsed ? 'is-collapsed' : ''}`;
+
+            node.folders.forEach((childFolder) => {
+                childrenWrap.appendChild(renderFolderNode(childFolder));
+            });
+
+            if (node.notes.length > 0) {
+                const ul = document.createElement('ul');
+                ul.className = 'folder-notes';
+                node.notes.forEach((note) => {
+                    ul.appendChild(createNoteElement(note));
+                });
+                childrenWrap.appendChild(ul);
+            }
+
+            group.appendChild(folderBtn);
+            group.appendChild(childrenWrap);
+            return group;
+        }
+
+        function renderTree() {
+            noteCountEl.textContent = `${NOTE_FILES.length} notes`;
+            fileTreeEl.innerHTML = '';
+
+            const root = buildFolderTree(NOTE_FILES);
+            root.folders.forEach((folderNode) => {
+                fileTreeEl.appendChild(renderFolderNode(folderNode));
+            });
+
+            if (root.notes.length > 0) {
+                const rootUl = document.createElement('ul');
+                rootUl.className = 'folder-notes';
+                root.notes.forEach((note) => {
+                    rootUl.appendChild(createNoteElement(note));
+                });
+                fileTreeEl.appendChild(rootUl);
+            }
+        }
+
+        function renderSearchDropdown(matches, query) {
+            if (!query) {
+                noteSearchResultsEl.classList.remove('is-open');
+                noteSearchResultsEl.innerHTML = '';
+                return;
+            }
+
+            if (matches.length === 0) {
+                noteSearchResultsEl.innerHTML = `<div class="search-result-empty">找不到符合「${escapeHtml(state.searchQuery)}」的筆記</div>`;
+                noteSearchResultsEl.classList.add('is-open');
+                return;
+            }
+
+            noteSearchResultsEl.innerHTML = matches.map((note) => {
+                const targetLabel = getNoteTarget(note) === 'book'
+                    ? '書籍'
+                    : getNoteTarget(note) === 'project'
+                        ? '專案'
+                        : '';
+                const meta = [note.folder, targetLabel, note.series, note.date].filter(Boolean).join(' · ');
+                return `
+                    <button type="button" class="search-result-item ${note.id === state.activeNoteId ? 'is-active' : ''}" data-search-note-id="${escapeHtml(note.id)}">
+                        <span class="search-result-title">${escapeHtml(note.title)}</span>
+                        <span class="search-result-meta">${escapeHtml(meta)}</span>
+                    </button>
+                `;
+            }).join('');
+
+            noteSearchResultsEl.querySelectorAll('[data-search-note-id]').forEach((btn) => {
+                btn.addEventListener('click', async () => {
+                    const targetId = btn.getAttribute('data-search-note-id');
+                    noteSearchResultsEl.classList.remove('is-open');
+                    await selectNote(targetId);
+                    window.scrollTo({ top: 0, behavior: 'smooth' });
+                });
+            });
+
+            noteSearchResultsEl.classList.add('is-open');
+        }
+
+        function handleSearchInput() {
+            state.searchQuery = noteSearchInput.value || '';
+            const query = getSearchQuery();
+            noteSearchClearBtn.classList.toggle('is-visible', Boolean(state.searchQuery));
+
+            const matches = query
+                ? NOTE_FILES.filter((note) => matchesSearch(note, query))
+                : [];
+
+            renderSearchDropdown(matches, query);
+        }
+
+        function clearSearch() {
+            state.searchQuery = '';
+            noteSearchInput.value = '';
+            noteSearchClearBtn.classList.remove('is-visible');
+            renderSearchDropdown([], '');
+        }
+
+        async function selectNote(id) {
+            const note = NOTE_FILES.find((n) => n.id === id);
+            if (!note) return;
+            state.activeNoteId = note.id;
+            renderTree();
+            await loadMarkdownIntoReader(note, noteReaderEl, `note:${note.id}`, {
+                showPager: true,
+                noteId: note.id
+            });
+            if (isMobileView()) {
+                state.sidebarCollapsed = true;
+                syncSidebarState();
+            }
+        }
+
+        /* 新增筆記彈窗（支援一般資料 / 書籍 / 專案分類） */
+        const addNoteModal = document.getElementById('addNoteModal');
+        const closeAddNoteBtn = document.getElementById('closeAddNoteBtn');
+        const cancelAddNoteBtn = document.getElementById('cancelAddNoteBtn');
+        const addNoteForm = document.getElementById('addNoteForm');
+        const targetOptionBtns = document.querySelectorAll('.target-option');
+        const bookExtraFieldsEl = document.getElementById('bookExtraFields');
+        const projectExtraFieldsEl = document.getElementById('projectExtraFields');
+
+        const noteFolderInput = document.getElementById('noteFolderInput');
+        const noteTitleInput = document.getElementById('noteTitleInput');
+        const notePathInput = document.getElementById('notePathInput');
+        const noteSeriesInput = document.getElementById('noteSeriesInput');
+        const noteDateInput = document.getElementById('noteDateInput');
+        const bookAuthorInput = document.getElementById('bookAuthorInput');
+        const bookRatingInput = document.getElementById('bookRatingInput');
+        const bookCoverInput = document.getElementById('bookCoverInput');
+        const projectSummaryInput = document.getElementById('projectSummaryInput');
+        const projectTagsInput = document.getElementById('projectTagsInput');
+        const projectCoverInput = document.getElementById('projectCoverInput');
+
+        const existingFolderList = document.getElementById('existingFolderList');
+        const existingSeriesList = document.getElementById('existingSeriesList');
+        const snippetOutput = document.getElementById('snippetOutput');
+        const copySnippetBtn = document.getElementById('copySnippetBtn');
+
+        function setModalTarget(targetValue) {
+            state.modalTarget = targetValue;
+            targetOptionBtns.forEach((btn) => {
+                btn.classList.toggle('is-active', btn.dataset.targetValue === targetValue);
+            });
+
+            bookExtraFieldsEl.style.display = targetValue === 'book' ? 'flex' : 'none';
+            projectExtraFieldsEl.style.display = targetValue === 'project' ? 'flex' : 'none';
+
+            if (!noteFolderInput.dataset.manualEdited) {
+                noteFolderInput.value = targetValue === 'book'
+                    ? '書籍'
+                    : targetValue === 'project'
+                        ? '專案'
+                        : '電子學';
+            }
+
+            const f = noteFolderInput.value.trim() || '未分類';
+            const t = noteTitleInput.value.trim();
+            if (t && !notePathInput.dataset.manualEdited) {
+                notePathInput.value = `./vault/${f}/${t}.md`;
+            }
+
+            updateSnippetPreview();
+        }
+
+        targetOptionBtns.forEach((btn) => {
+            btn.addEventListener('click', () => {
+                setModalTarget(btn.dataset.targetValue);
+            });
+        });
+
+        function populateExistingOptions() {
+            const folders = [...new Set(
+                NOTE_FILES.map((n) => String(n.folder || '').trim()).filter(Boolean)
+            )];
+            const seriesList = [...new Set(
+                NOTE_FILES.map((n) => String(n.series || '').trim()).filter(Boolean)
+            )];
+
+            existingFolderList.innerHTML = folders
+                .map((f) => `<option value="${escapeHtml(f)}"></option>`)
+                .join('');
+
+            existingSeriesList.innerHTML = seriesList
+                .map((s) => `<option value="${escapeHtml(s)}"></option>`)
+                .join('');
+        }
+
+        function escSingleQuote(val) {
+            return String(val).replace(/'/g, "\\'");
+        }
+
+        function buildNoteSnippet() {
+            const target = state.modalTarget || 'note';
+            const folder = (noteFolderInput.value || '未分類').trim();
+            const title = (noteTitleInput.value || '未命名筆記').trim();
+            const rawPath = (notePathInput.value || `./vault/${folder}/${title}.md`).trim();
+            const normalizedPath = rawPath.startsWith('./') || rawPath.startsWith('/') ? rawPath : `./${rawPath}`;
+            const series = (noteSeriesInput.value || '').trim();
+            const date = (noteDateInput.value || getTodayDateString()).trim();
+            const slug = `${folder}-${title}`
+                .toLowerCase()
+                .replace(/[^a-z0-9\u4e00-\u9fff]+/g, '-')
+                .replace(/^-|-$/g, '');
+
+            const lines = [
+                `        id: '${escSingleQuote(slug || 'new-note')}',`,
+                `        folder: '${escSingleQuote(folder)}',`,
+                `        title: '${escSingleQuote(title)}',`,
+                `        path: '${escSingleQuote(normalizedPath)}',`,
+                `        target: '${escSingleQuote(target)}',`,
+                `        date: '${escSingleQuote(date)}',`
+            ];
+
+            if (series) {
+                lines.push(`        series: '${escSingleQuote(series)}',`);
+            }
+
+            if (target === 'book') {
+                const author = (bookAuthorInput.value || '').trim();
+                const rating = (bookRatingInput.value || '').trim();
+                const cover = (bookCoverInput.value || '').trim();
+                if (author) lines.push(`        author: '${escSingleQuote(author)}',`);
+                if (rating) lines.push(`        rating: ${Number(rating)},`);
+                if (cover) lines.push(`        cover: '${escSingleQuote(cover)}',`);
+            } else if (target === 'project') {
+                const summary = (projectSummaryInput.value || '').trim();
+                const tags = parseTags(projectTagsInput.value || '');
+                const cover = (projectCoverInput.value || '').trim();
+                if (summary) lines.push(`        summary: '${escSingleQuote(summary)}',`);
+                if (tags.length) {
+                    const formattedTags = tags.map((t) => `'${escSingleQuote(t)}'`).join(', ');
+                    lines.push(`        tags: [${formattedTags}],`);
+                }
+                if (cover) lines.push(`        cover: '${escSingleQuote(cover)}',`);
+            }
+
+            return `{\n${lines.join('\n')}\n    },`;
+        }
+
+        function updateSnippetPreview() {
+            snippetOutput.textContent = buildNoteSnippet();
+        }
+
+        function openModal() {
+            populateExistingOptions();
+            noteDateInput.value = getTodayDateString();
+            setModalTarget('note');
+            addNoteModal.classList.add('is-open');
+            addNoteModal.setAttribute('aria-hidden', 'false');
+            noteTitleInput.focus();
+        }
+
+        function closeModal() {
+            addNoteModal.classList.remove('is-open');
+            addNoteModal.setAttribute('aria-hidden', 'true');
+        }
+
+        noteFolderInput.addEventListener('input', () => {
+            noteFolderInput.dataset.manualEdited = '1';
+            const f = noteFolderInput.value.trim() || '未分類';
+            const t = noteTitleInput.value.trim();
+            if (t && !notePathInput.dataset.manualEdited) {
+                notePathInput.value = `./vault/${f}/${t}.md`;
+            }
+            updateSnippetPreview();
+        });
+
+        noteTitleInput.addEventListener('input', () => {
+            const f = noteFolderInput.value.trim() || '未分類';
+            const t = noteTitleInput.value.trim();
+            if (t && !notePathInput.dataset.manualEdited) {
+                notePathInput.value = `./vault/${f}/${t}.md`;
+            }
+            updateSnippetPreview();
+        });
+
+        notePathInput.addEventListener('input', () => {
+            notePathInput.dataset.manualEdited = '1';
+            updateSnippetPreview();
+        });
+
+        [
+            noteSeriesInput,
+            noteDateInput,
+            bookAuthorInput,
+            bookRatingInput,
+            bookCoverInput,
+            projectSummaryInput,
+            projectTagsInput,
+            projectCoverInput
+        ].forEach((input) => {
+            input.addEventListener('input', updateSnippetPreview);
+        });
+
+        openAddNoteBtn.addEventListener('click', openModal);
+        closeAddNoteBtn.addEventListener('click', closeModal);
+        cancelAddNoteBtn.addEventListener('click', closeModal);
+        addNoteModal.addEventListener('click', (e) => {
+            if (e.target === addNoteModal) closeModal();
+        });
+
+        async function copySnippetToClipboard() {
+            const text = snippetOutput.textContent || '';
+            try {
+                await navigator.clipboard.writeText(text);
+                copySnippetBtn.innerHTML = '<i class="fa-solid fa-check"></i><span>已複製</span>';
+                setTimeout(() => {
+                    copySnippetBtn.innerHTML = '<i class="fa-regular fa-copy"></i><span>複製</span>';
+                }, 1500);
+                return true;
+            } catch {
+                alert('無法自動複製，請手動選取下方程式碼複製。');
+                return false;
+            }
+        }
+
+        copySnippetBtn.addEventListener('click', copySnippetToClipboard);
+
+        addNoteForm.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            await copySnippetToClipboard();
+            closeModal();
+            addNoteForm.reset();
+            noteDateInput.value = getTodayDateString();
+            delete noteFolderInput.dataset.manualEdited;
+            delete notePathInput.dataset.manualEdited;
+        });
+
+        noteSearchInput.addEventListener('input', handleSearchInput);
+        noteSearchInput.addEventListener('focus', () => {
+            if (getSearchQuery()) handleSearchInput();
+        });
+        noteSearchInput.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') {
+                clearSearch();
+                noteSearchInput.blur();
+            }
+        });
+        noteSearchClearBtn.addEventListener('click', clearSearch);
+
+        document.addEventListener('click', (e) => {
+            if (!e.target.closest('[data-dropdown]')) {
+                dropdownEl.classList.remove('is-open');
+                dropdownTrigger.setAttribute('aria-expanded', 'false');
+            }
+            if (!e.target.closest('#noteSearchWrap')) {
+                noteSearchResultsEl.classList.remove('is-open');
+            }
+        });
+
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') {
+                dropdownEl.classList.remove('is-open');
+                dropdownTrigger.setAttribute('aria-expanded', 'false');
+                noteSearchResultsEl.classList.remove('is-open');
+                closeModal();
+            }
+        });
+
+        sidebarToggleEl.addEventListener('click', () => {
+            state.sidebarCollapsed = !state.sidebarCollapsed;
+            syncSidebarState();
+        });
+        collapseSidebarBtnEl.addEventListener('click', () => {
+            state.sidebarCollapsed = true;
+            syncSidebarState();
+        });
+        expandSidebarBtnEl.addEventListener('click', () => {
+            state.sidebarCollapsed = false;
+            syncSidebarState();
+        });
+        backdropEl.addEventListener('click', () => {
+            state.sidebarCollapsed = true;
+            syncSidebarState();
+        });
+        window.addEventListener('resize', syncSidebarState);
+
+        syncSidebarState();
+        syncProjectDropdown();
+        renderHomeLatestProjects();
+        renderHomeLatestPosts();
+        renderTree();
+        renderProjectCards();
+        renderBookShelf();
+        loadMarkdownIntoReader(NOTE_FILES[0], noteReaderEl, `note:${NOTE_FILES[0]?.id}`, {
+            showPager: true,
+            noteId: NOTE_FILES[0]?.id || ''
+        });
+    </script>
+</body>
+</html>
